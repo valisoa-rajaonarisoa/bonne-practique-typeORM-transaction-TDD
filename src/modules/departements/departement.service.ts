@@ -34,7 +34,7 @@ export class DepartementService {
     await queryRunner.startTransaction();
 
     try {
-      const create = this.departementRepository.create(dto, queryRunner);
+      const create = await this.departementRepository.create(dto, queryRunner);
       await queryRunner.commitTransaction();
       console.log("create avec sucess");
       return create;
@@ -53,7 +53,7 @@ export class DepartementService {
     await queryRunner.connect();
     await queryRunner.startTransaction();
     try {
-      const departement = this.departementRepository.findOne(id, queryRunner);
+      const departement = await this.departementRepository.findOne(id, queryRunner);
       await queryRunner.commitTransaction();
       return departement;
     } catch (error) {
